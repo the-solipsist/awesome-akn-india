@@ -1,6 +1,6 @@
 # Awesome Akoma Ntoso & Open Legal XML (India) [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-A curated list of **Akoma Ntoso (AKN / OASIS LegalDocML)** corpora, converters, open legislative datasets, specifications, and international reference stacks relevant to **Indian legislation and case law**.
+A curated list of **Akoma Ntoso (AKN / OASIS LegalDocML)** corpora, converters, open legislative and judicial datasets, specifications, and international reference stacks relevant to **Indian legislation and case law**.
 
 > **OASIS Conformance Quick Reference:** Official [OASIS Akoma Ntoso Version 1.0 (3.0)](https://docs.oasis-open.org/legaldocml/akn-core/v1.0/os/part2-specs/akn-core-v1.0-os-part2-specs.html) defines **two normative conformance levels**:
 > - **Level 1**: Valid against `akomantoso30.xsd` (`http://docs.oasis-open.org/legaldocml/ns/akn/3.0`).
@@ -12,6 +12,7 @@ A curated list of **Akoma Ntoso (AKN / OASIS LegalDocML)** corpora, converters, 
 - [Indian Akoma Ntoso Corpora & Portals](#indian-akoma-ntoso-corpora--portals)
 - [Indian AKN Converters & Tooling](#indian-akn-converters--tooling)
 - [Structured Non-AKN Indian Legal Datasets](#structured-non-akn-indian-legal-datasets)
+- [Bulk Judgment Data Sources](#bulk-judgment-data-sources)
 - [Comparison Matrix (Indian AKN Sources)](#comparison-matrix-indian-akn-sources)
 - [International AKN Reference Stacks & Standards](#international-akn-reference-stacks--standards)
 - [Upstream Official Indian Portals](#upstream-official-indian-portals)
@@ -41,9 +42,31 @@ A curated list of **Akoma Ntoso (AKN / OASIS LegalDocML)** corpora, converters, 
 Useful as clean upstream sources or cross-checks when generating Akoma Ntoso XML:
 
 - **[`kanoonhq/open-laws`](https://huggingface.co/datasets/kanoonhq/open-laws)** *(Hugging Face)* — Open Indian legislation dataset (`indian_central_acts_complete.jsonl.gz` / Parquet) with structured Central Acts, sections, footnotes, and criminal law mappings.
-- **[`Vaquill-AI/open-india-law`](https://huggingface.co/datasets/Vaquill-AI/open-india-law)** *(Hugging Face / AWS Open Data)* — Large-scale structured Indian primary law covering India Code statutes plus 35,000+ Supreme Court of India and High Court judgments with e-SCR metadata and neutral citations.
+- **[`vaquill/open-india-law`](https://huggingface.co/datasets/vaquill/open-india-law)** *(Hugging Face / Open India Law Data License 1.0)* — Structured Indian primary law built from official sources: 12.85M Supreme Court and High Court judgments (1950–2025), 813K tribunal/regulator matters, 22.3K enactments, and 1.1M individually searchable sections; published as Parquet plus scrapers. Judgment rows are text chunks grouped by `case_id`; district courts are not included. See the judgment section below and check the license terms for redistribution restrictions.
 - **[`dotzcode/All_Indian_Acts_dataset_v2`](https://huggingface.co/datasets/dotzcode/All_Indian_Acts_dataset_v2)** *(Hugging Face)* — Cleaned Indian Acts and section-level text updated through 2024–2025.
-- **[OpenNYAI](https://github.com/OpenNyAI/Opennyai)** — Open-source NLP toolkit for Indian court judgments (legal NER, rhetorical role segmentation, extractive summarization); pairs well with AKN `<judgment>` enrichment.
+- **[OpenNYAI](https://github.com/OpenNyAI/Opennyai)** — Open-source NLP toolkit for Indian court judgments (legal NER, rhetorical role segmentation, extractive summarization); pairs well with AKN `<judgment>` enrichment. Associated datasets include [`opennyaiorg/InJudgements_dataset`](https://huggingface.co/datasets/opennyaiorg/InJudgements_dataset) (most-cited judgment sample, 1950–2017) and [`opennyaiorg/InLegalNER`](https://huggingface.co/datasets/opennyaiorg/InLegalNER) (legal NER annotations).
+
+---
+
+## Bulk Judgment Data Sources
+
+Primary bulk corpora, programmatic APIs, and annotated research datasets for Indian court judgments. None of the large-scale corpora ship AKN XML natively; they are useful as source PDFs, structured metadata, and text for generating or enriching AKN `<judgment>` documents.
+
+- **[Indian Supreme Court Judgments — Dattam Labs (AWS Open Data)](https://registry.opendata.aws/indian-supreme-court-judgments)** *(CC-BY-4.0, bi-monthly)* — Public S3 bucket `s3://indian-supreme-court-judgments` (`ap-south-1`; no AWS account needed with `--no-sign-request`). ~35K Supreme Court judgments (1950–present) in English plus some regional-language versions, with raw JSON and Parquet metadata (title, parties, judges, citation, `case_id`, CNR, decision date, disposal nature, court, `nc_display`, etc.) and yearly tar archives; ~52 GB total. Prefer `data/tar/` and `metadata/parquet/` for bulk sync. Scraper/code: [`vanga/indian-supreme-court-judgments`](https://github.com/vanga/indian-supreme-court-judgments).
+
+- **[Indian High Court Judgments — Dattam Labs (AWS Open Data)](https://registry.opendata.aws/indian-high-court-judgments)** *(CC-BY-4.0; daily scraper sync, quarterly registry refresh)* — Public S3 bucket `s3://indian-high-court-judgments` (`ap-south-1`; `--no-sign-request`). 25 High Courts, ~19.4M judgments (~1.43 TiB of tar archives), scraped from `judgments.ecourts.gov.in`; per-year PDF tars plus metadata Parquet. Mobile-backfill rows add `metadata/parquet_case_details/`, a CNR-level dimension table with acts/sections, hearing history, linked cases, and advocates. Treat `(cnr, decision_date, order_number)` as the cross-source identity. Scraper/code: [`vanga/indian-high-court-judgments`](https://github.com/vanga/indian-high-court-judgments).
+
+- **[Indian District Court Judgments (WIP) — `vanga/indian-district-court-judgments`](https://github.com/vanga/indian-district-court-judgments)** *(MIT)* — Scraper and tar/Parquet layout for district-court orders across 36 States/UTs (~700+ districts, 3,567 court complexes), organized by year/state/district/complex. *Status:* work in progress; data currently lands in a test bucket (`s3://indian-district-court-judgments-test/`) and is not yet listed in the AWS Open Data registry.
+
+- **[IndianKanoon API](https://api.indiankanoon.org/)** *(paid, usage-based)* — Broadest programmatic index of Indian case law (30M+ judgments and orders across the Supreme Court, High Courts, district courts, and tribunals). REST endpoints `/search/`, `/doc/`, `/origdoc/`, `/docfragment/`, `/docmeta/`; JSON or XML; API-token or public-key HMAC auth. Per-request pricing (₹0.02–₹0.50; ₹10,000/month free credit for verified non-commercial use). Python/Java clients: [`sushant354/IKAPI`](https://github.com/sushant354/IKAPI). Not a bulk dump; best for gap-filling and full-text search.
+
+- **[IL-TUR / ILDC — Exploration Lab, IIT Delhi](https://huggingface.co/datasets/Exploration-Lab/IL-TUR)** *(CC-BY-NC-SA-4.0, gated)* — Research benchmark suite built on Indian judgments, distributed as Hugging Face datasets/Parquet with task annotations: ILDC/CJPE (~34K Supreme Court judgments), BAIL (~176K Hindi district-court bail orders), LSI (~66K SC/HC judgments), PCR (~8K SC judgments), SUMM (~7.1K SC judgments with summaries), RR, and L-NER. Useful for AKN `<judgment>` semantic enrichment and evaluation; not a raw bulk corpus.
+
+- **[`vaquill/open-india-law`](https://huggingface.co/datasets/vaquill/open-india-law)** *(Open India Law Data License 1.0 as of Dec 2026)* — Normalized text/chunk layer over the official sources: 12.85M Supreme Court and High Court judgments (1950–2025), 813K tribunal/regulator matters, and legislation, with 32.6M judgment chunks (~53.6 GB) in Parquet plus Qdrant vector snapshots and public scrapers. Group by `case_id` and order by `chunk_index` to reassemble judgments. The license restricts competing data products and bulk republication; underlying judgment PDFs remain on the AWS buckets above.
+
+- **[`overthelex/indian-court-decisions`](https://huggingface.co/datasets/overthelex/indian-court-decisions)** *(CC-BY-4.0)* — Hugging Face mirror/derivative of the Dattam Labs AWS corpus: ~14.6M Supreme Court and High Court decisions (1950–2026) with full text, metadata, outcome labels, and pre-split train/validation/test partitions. Convenient for ML pipelines; attribute the upstream eCourts/Dattam Labs source.
+
+- **[eCourts Judgment Search (`judgments.ecourts.gov.in`)](https://judgments.ecourts.gov.in/pdfsearch/)** — Official eCommittee/NIC portal for searching and downloading High Court and e-SCR (Supreme Court) judgments and orders. CAPTCHA-protected with no official bulk API; scrape responsibly with low concurrency, or use the Dattam Labs AWS mirrors above. Tooling: [`bharat-courts`](https://github.com/iamshouvikmitra/bharat-courts) (MIT; async SDK, archive + live portal clients, optional CAPTCHA solvers).
 
 ---
 
