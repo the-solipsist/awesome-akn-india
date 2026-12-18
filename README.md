@@ -13,6 +13,7 @@ A curated list of **Akoma Ntoso (AKN / OASIS LegalDocML)** corpora, converters, 
 - [Indian AKN Converters & Tooling](#indian-akn-converters--tooling)
 - [Structured Non-AKN Indian Legal Datasets](#structured-non-akn-indian-legal-datasets)
 - [Bulk Judgment Data Sources](#bulk-judgment-data-sources)
+- [Indian Judicial Data Projects, Catalogs & Standards](#indian-judicial-data-projects-catalogs--standards)
 - [Comparison Matrix (Indian AKN Sources)](#comparison-matrix-indian-akn-sources)
 - [International AKN Reference Stacks & Standards](#international-akn-reference-stacks--standards)
 - [Upstream Official Indian Portals](#upstream-official-indian-portals)
@@ -66,7 +67,23 @@ Primary bulk corpora, programmatic APIs, and annotated research datasets for Ind
 
 - **[`overthelex/indian-court-decisions`](https://huggingface.co/datasets/overthelex/indian-court-decisions)** *(CC-BY-4.0)* — Hugging Face mirror/derivative of the Dattam Labs AWS corpus: ~14.6M Supreme Court and High Court decisions (1950–2026) with full text, metadata, outcome labels, and pre-split train/validation/test partitions. Convenient for ML pipelines; attribute the upstream eCourts/Dattam Labs source.
 
+- **[Development Data Lab Judicial Data Portal](https://www.devdatalab.org/judicial-data)** *(CC-BY-NC-SA-4.0; commercial use requires a separate license)* — Public dataset of ~81M district and taluka court cases (2010–2018) scraped from eCourts, with case-level filing/registration/hearing/decision dates, parties, acts and sections, disposition, judge metadata, and anonymized gender labels. Data and metadata are distributed via Dropbox/Google Sheets; built for the [judicial bias study](https://doi.org/10.1162/rest_a_01569) (5M criminal cases analyzed). Case-level metadata and outcomes, not full judgment text.
+
+- **[DAKSH High Court Data Portal](https://www.dakshindia.org/daksh-high-court-data/)** — DAKSH's case- and hearing-level database built from eCourts, NJDG, and High Court cause lists. Public dashboards at [`database.dakshindia.org`](https://database.dakshindia.org/) cover writ, bail, POCSO, juvenile justice, domestic violence, and tax cases; underlying data is available via login/request at [`kp.dakshindia.org`](https://kp.dakshindia.org/login), with a published subset from six High Courts over a 10-year period (non-commercial; contact `info@dakshindia.org`). Structured case/hearing records rather than judgment PDFs.
+
 - **[eCourts Judgment Search (`judgments.ecourts.gov.in`)](https://judgments.ecourts.gov.in/pdfsearch/)** — Official eCommittee/NIC portal for searching and downloading High Court and e-SCR (Supreme Court) judgments and orders. CAPTCHA-protected with no official bulk API; scrape responsibly with low concurrency, or use the Dattam Labs AWS mirrors above. Tooling: [`bharat-courts`](https://github.com/iamshouvikmitra/bharat-courts) (MIT; async SDK, archive + live portal clients, optional CAPTCHA solvers).
+
+---
+
+## Indian Judicial Data Projects, Catalogs & Standards
+
+Community projects, data catalogs, and standards efforts that cut across courts, tribunals, and case-level judicial data:
+
+- **[Judicial Data Collaborative (JDC)](https://judicialdatacollaborative.in/)** — Collaborative of researchers, technologists, practitioners, and institutions (DAKSH, OpenNyAI, CivicDataLab, Justice Hub, Vidhi, XKDR, NLUO, and others) working on accessibility, quality, and reliability of Indian judicial data. Maintains the [Data Project Explorer](https://judicialdatacollaborative.in/data-project-explorer/) catalog of Indian judicial-data reports, portals, and datasets; the [Justice Definitions Wiki](https://jdc-definitions.wikibase.wiki/wiki/The_Justice_Definitions_Project); a comparative data-quality assessment of High Court and tribunal websites; and the [Alliance for Indian Legal Ontology and Standards](https://judicialdatacollaborative.in/ontology-development/) (SALI-based legal ontologies for India).
+
+- **[Justice Hub](https://justicehub.in/)** *(CivicDataLab + Agami)* — Open-source CKAN-based platform for Indian legal and justice datasets, crowdsourced from researchers and organizations. Hosts or indexes datasets and initiatives such as [KHOJ](https://justicehub.in/initiatives/khoj-india) (profile data for 1,700+ High Court judges appointed 1993–2021 across 43 variables), [Budgets for Justice](https://budgets.justicehub.in/), cause-list/court data, and the Zombie Tracker; exposes dataset metadata via a [CKAN API](https://docs.justicehub.in/).
+
+- **[Open Justice India](https://openjustice-in.github.io/)** — Community project aiming to publish Indian court judgments/orders, case data, and cause lists across Supreme Court, High Courts, and district courts as periodic bulk releases (Common Crawl-style). Currently maintains the open-source [`ecourts`](https://github.com/openjustice-in/ecourts) Python scraper library ([PyPI](https://pypi.org/project/ecourts/)); no large published corpus yet.
 
 ---
 
