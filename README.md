@@ -85,6 +85,8 @@ Community projects, data catalogs, and standards efforts that cut across courts,
 
 - **[Open Justice India](https://openjustice-in.github.io/)** — Community project aiming to publish Indian court judgments/orders, case data, and cause lists across Supreme Court, High Courts, and district courts as periodic bulk releases (Common Crawl-style). Currently maintains the open-source [`ecourts`](https://github.com/openjustice-in/ecourts) Python scraper library ([PyPI](https://pypi.org/project/ecourts/)); no large published corpus yet.
 
+- **[CourtsDaily](https://courtsdaily.info/)** *(Litanalytics Pvt. Ltd.; commercial platform, not open data)* — Search and case-tracking platform indexing Indian court/tribunal orders, hearings, and case metadata. Its [coverage page](https://courtsdaily.info/coverage) reports 9.36M cases, 42.2M order records, and 37.3M PDF records (as of 18 Dec 2026), with searchable ranges including Bombay HC (2017–), Delhi HC (2020–), Supreme Court (2019–), NCLT (2018–), NCLAT (2021–), and consumer commissions (2019–); earlier records are partial. Useful for case discovery, timelines, and research queries, but **not a bulk-open source**: access is subscription/limited-licence, no open bulk download/API is advertised, and `robots.txt` disallows AI-training crawlers and scraping.
+
 ---
 
 ## Comparison Matrix (Indian AKN Sources)
